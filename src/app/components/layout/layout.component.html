@@ -76,6 +76,21 @@
         </a>
         <a
           class="nav-link d-flex align-items-center"
+          [class.text-warning]="isMobile"
+          [class.text-white]="!isMobile"
+          routerLink="/layout/data-usage"
+          routerLinkActive="fw-semibold text-warning"
+          (click)="isMobile ? sidenav.close() : null"
+        >
+          <span
+            class="material-icons me-2"
+            [class.text-warning]="isMobile"
+            [class.text-white]="!isMobile"
+          >data_usage</span>
+          <span class="text-white">Data usage</span>
+        </a>
+        <a
+          class="nav-link d-flex align-items-center"
           style="cursor:pointer"
           (click)="logout()"
         >

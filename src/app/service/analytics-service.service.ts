@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { inject } from '@angular/core';
 import { MainService } from './main.service';
+import { UsageReading } from '../model/Usage';
 
 export interface ButtonClickCount {
   button_id: string;
@@ -82,6 +83,19 @@ export class AnalyticsServiceService {
     if (error) {
       console.error('Failed to fetch all data:', error);
       return [];
+    }
+    return data ?? [];
+  }
+
+
+  async getUsageData(): Promise<UsageReading[]> {
+    const { data, error } = await this.mainService.getSupabase()
+      .from('usage_readings')
+      .select('*')
+      .order('recorded_at', { ascending: true });
+    if (error) {
+      console.error('Failed to fetch usage data:', error);
+      throw error;
     }
     return data ?? [];
   }

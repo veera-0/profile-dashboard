@@ -6,6 +6,7 @@ import { LayoutComponent } from './components/layout/layout.component';
 import { ProjectComponent } from './components/project/project.component';
 import { authGuard } from './service/auth.guard';
 import { ProfileInsightsComponent } from './components/profile-insights/profile-insights.component';
+import { DataUsageComponent } from './components/data-usage/data-usage.component';
 
 export const routes: Routes = [
   {
@@ -37,6 +38,10 @@ export const routes: Routes = [
       {
         path: 'insights',
         component: ProfileInsightsComponent
+      },
+      {
+        path: 'data-usage',
+        component: DataUsageComponent
       }
     ]
   }
