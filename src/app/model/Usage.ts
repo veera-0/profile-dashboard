@@ -13,8 +13,8 @@ export interface UsageReading {
   uploaded_gb: number | null;
   /** downloaded_gb + uploaded_gb. */
   total_gb: number | null;
-  /** Usage since the previous reading, in GB. Null if the previous reading was unavailable. */
-  used_since_last_gb: number | null;
+  /** Total data usage in the billing cycle, in GB. */
+  total_data_usage_in_cycle: number | null;
   /** E.g. "counter reset (usage before reset not counted)". */
   note: string | null;
 }

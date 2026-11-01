@@ -1,82 +1,122 @@
-<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light login-container">
-  <div class="bg-white p-5 rounded shadow w-100" style="max-width: 600px;">
-    @if (alertMessage) {
-      <div class="alert" [ngClass]="{'alert-success': alertType === 'success', 'alert-danger': alertType === 'danger'}" role="alert">
-        {{ alertMessage }}
-      </div>
-    }
-    <mat-tab-group class="w-100" (selectedTabChange)="onTabChange($event)">
-      <mat-tab label="Password Login">
-        <h2 class="text-center mb-4 fw-bold pt-3">Login</h2>
-        <form [formGroup]="loginForm" class="w-100" (ngSubmit)="login(loginForm)">
-          <div class="mb-3">
-            <label class="form-label" for="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              formControlName="email"
-              autocomplete="email"
-              class="form-control"
-              placeholder="Enter your email"
-              required
-            />
-          </div>
-          <div class="mb-4">
-            <label class="form-label" for="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              formControlName="password"
-              class="form-control"
-              autocomplete="current-password"
-              placeholder="Enter your password"
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            class="btn btn-primary w-100"
-          >
-            Login
-          </button>
-        </form>
-      </mat-tab>
-      <mat-tab label="Login with PIN">
-        <h2 class="text-center mb-4 fw-bold pt-3">Login</h2>
-        <form [formGroup]="loginForm" class="w-100" (ngSubmit)="login(loginForm)">
-          <div class="mb-3">
-            <label class="form-label" for="email-pin">Email</label>
-            <input
-              id="email-pin"
-              type="email"
-              formControlName="email"
-              autocomplete="email"
-              class="form-control"
-              placeholder="Enter your email"
-              required
-            />
-          </div>
-          <div class="mb-4">
-            <label class="form-label" for="pin">PIN</label>
-            <input
-              id="pin"
-              type="password"
-              formControlName="password"
-              autocomplete="current-password"
-              class="form-control"
-              placeholder="Enter your PIN"
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            class="btn btn-primary w-100"
-          >
-            Login
-          </button>
-        </form>
-      </mat-tab>
-    </mat-tab-group>
-  </div>
-</div>
+<main class="login-page">
+  <div class="login-layout">
+    <section class="welcome-panel" aria-labelledby="welcome-title">
+      <a class="brand" href="/" aria-label="Profile Dashboard home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>Profile Dashboard</span>
+      </a>
 
+      <div class="welcome-copy">
+        <span class="eyebrow">YOUR SPACE, ALL IN ONE PLACE</span>
+        <h1 id="welcome-title">Make room for what’s next.</h1>
+        <p>Sign in to pick up where you left off and keep your profile moving forward.</p>
+      </div>
+
+      <div class="welcome-note" aria-hidden="true">
+        <span class="note-icon">✦</span>
+        <span>A clearer view of your next step.</span>
+      </div>
+      <span class="welcome-orbit welcome-orbit-one" aria-hidden="true"></span>
+      <span class="welcome-orbit welcome-orbit-two" aria-hidden="true"></span>
+    </section>
+
+    <section class="form-panel" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="mobile-brand" aria-hidden="true">
+          <span class="brand-mark">P</span>
+          <span>Profile Dashboard</span>
+        </div>
+
+        <div class="form-heading">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h2 id="login-title">Sign in to your account</h2>
+          <p>Choose how you’d like to securely sign in.</p>
+        </div>
+
+        @if (alertMessage) {
+          <div
+            class="login-alert"
+            [ngClass]="{'login-alert-success': alertType === 'success', 'login-alert-danger': alertType === 'danger'}"
+            role="alert"
+            aria-live="polite">
+            <span class="alert-indicator" aria-hidden="true"></span>
+            {{ alertMessage }}
+          </div>
+        }
+
+        <mat-tab-group class="login-tabs" (selectedTabChange)="onTabChange($event)">
+          <mat-tab label="Password">
+            <form [formGroup]="loginForm" class="login-form" (ngSubmit)="login(loginForm)">
+              <div class="field-group">
+                <label for="email">Email address</label>
+                <input
+                  id="email"
+                  type="email"
+                  formControlName="email"
+                  autocomplete="email"
+                  class="login-input"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="password">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  formControlName="password"
+                  autocomplete="current-password"
+                  class="login-input"
+                  placeholder="Enter your password"
+                  required
+                />
+              </div>
+              <button type="submit" class="login-submit">
+                <span>Sign in</span>
+                <span class="submit-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+          </mat-tab>
+          <mat-tab label="PIN">
+            <form [formGroup]="loginForm" class="login-form" (ngSubmit)="login(loginForm)">
+              <div class="field-group">
+                <label for="email-pin">Email address</label>
+                <input
+                  id="email-pin"
+                  type="email"
+                  formControlName="email"
+                  autocomplete="email"
+                  class="login-input"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="pin">PIN</label>
+                <input
+                  id="pin"
+                  type="password"
+                  inputmode="numeric"
+                  formControlName="password"
+                  autocomplete="current-password"
+                  class="login-input"
+                  placeholder="Enter your PIN"
+                  required
+                />
+              </div>
+              <button type="submit" class="login-submit">
+                <span>Sign in</span>
+                <span class="submit-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+          </mat-tab>
+        </mat-tab-group>
+
+        <p class="security-note">
+          <span aria-hidden="true">▣</span>
+          Your information is protected and secure.
+        </p>
+      </div>
+    </section>
+  </div>
+</main>

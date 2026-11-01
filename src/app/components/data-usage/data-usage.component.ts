@@ -76,8 +76,6 @@ export class DataUsageComponent {
     this.billingCycleStart = this.getBillingCycleStart(today);
     this.billingCycleEnd = this.getBillingCycleEnd(this.billingCycleStart);
 
-    const cycleStartKey = this.getDateKey(this.billingCycleStart);
-    const todayKey = this.getDateKey(today);
     this.currentUsageGb = 0;
     this.latestReadingAt = null;
 
@@ -89,29 +87,42 @@ export class DataUsageComponent {
       dailyTotals.set(this.getDateKey(date), { amount: 0, hasReadings: false });
     }
 
-    for (const reading of this.usageData) {
-      const recordedAt = new Date(reading.recorded_at);
-      if (Number.isNaN(recordedAt.getTime())) {
-        continue;
-      }
+    const readings = this.usageData
+      .map(reading => ({ reading, recordedAt: new Date(reading.recorded_at) }))
+      .filter(item => !Number.isNaN(item.recordedAt.getTime()))
+      .sort((a, b) => a.recordedAt.getTime() - b.recordedAt.getTime());
 
+    let previousReading: { cycleStartKey: string; total: number } | null = null;
+
+    for (const { reading, recordedAt } of readings) {
       if (!this.latestReadingAt || recordedAt > this.latestReadingAt) {
         this.latestReadingAt = recordedAt;
       }
 
-      const dateKey = this.getDateKey(recordedAt);
-      const amount = reading.used_since_last_gb;
-      if (amount === null || !Number.isFinite(amount) || amount < 0) {
+      const total = reading.total_data_usage_in_cycle;
+      if (total === null || !Number.isFinite(total) || total < 0) {
         continue;
       }
 
-      if (dateKey >= cycleStartKey && dateKey <= todayKey) {
-        this.currentUsageGb += amount;
+      const readingCycleStartKey = this.getDateKey(this.getBillingCycleStart(recordedAt));
+      const dateKey = this.getDateKey(recordedAt);
+      const dailyUsage = this.getDailyUsage(
+        total,
+        previousReading?.cycleStartKey === readingCycleStartKey ? previousReading.total : null,
+        dateKey === readingCycleStartKey
+      );
+      previousReading = { cycleStartKey: readingCycleStartKey, total };
+
+      if (
+        readingCycleStartKey === this.getDateKey(this.billingCycleStart) &&
+        dateKey <= this.getDateKey(today)
+      ) {
+        this.currentUsageGb = total;
       }
 
       const dailyTotal = dailyTotals.get(dateKey);
-      if (dailyTotal) {
-        dailyTotal.amount += amount;
+      if (dailyTotal && dailyUsage !== null) {
+        dailyTotal.amount += dailyUsage;
         dailyTotal.hasReadings = true;
       }
     }
@@ -121,6 +132,22 @@ export class DataUsageComponent {
       amount: usage.amount,
       hasReadings: usage.hasReadings
     }));
+  }
+
+  private getDailyUsage(
+    total: number,
+    previousCycleTotal: number | null,
+    isCycleStartDate: boolean
+  ): number | null {
+    if (previousCycleTotal === null) {
+      return isCycleStartDate ? total : null;
+    }
+
+    if (total < previousCycleTotal) {
+      return total;
+    }
+
+    return total - previousCycleTotal;
   }
 
   private getBillingCycleStart(date: Date): Date {
